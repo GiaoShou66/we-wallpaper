@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The app only accepts windows of a program with this name. -->
+    <AssemblyName>claude</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- For UI Automation, see AppWindow.cs. -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WeWallpaper\WeWallpaper.csproj" />
+  </ItemGroup>
+</Project>

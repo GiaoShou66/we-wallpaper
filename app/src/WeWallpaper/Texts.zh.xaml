@@ -1,0 +1,96 @@
+<!-- Every text in Traditional Chinese. Texts.en.xaml has the same keys. {0} is a value that the app fills in. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <s:String x:Key="library">桌布庫</s:String>
+    <s:String x:Key="settings">設定</s:String>
+    <s:String x:Key="status">狀態</s:String>
+    <s:String x:Key="about">關於</s:String>
+
+    <s:String x:Key="search">搜尋桌布</s:String>
+    <s:String x:Key="allTypes">全部類型</s:String>
+    <s:String x:Key="scene">場景</s:String>
+    <s:String x:Key="video">影片</s:String>
+    <s:String x:Key="web">網頁</s:String>
+    <s:String x:Key="picture">圖片</s:String>
+    <s:String x:Key="count">{0} 張桌布</s:String>
+    <s:String x:Key="addPicture">加入圖片…</s:String>
+    <s:String x:Key="followNote">「跟隨桌面」已開啟。在這裡套用桌布後，它會關閉。</s:String>
+    <s:String x:Key="engineHint">要用場景、影片和網頁桌布，請先啟動 Wallpaper Engine。自己的圖片不需要它。</s:String>
+    <s:String x:Key="nothingChosen">還沒選桌布</s:String>
+    <s:String x:Key="apply">套用</s:String>
+    <s:String x:Key="inUse">使用中</s:String>
+    <s:String x:Key="remove">移除</s:String>
+
+    <s:String x:Key="wallpaperGroup">桌布</s:String>
+    <s:String x:Key="onOff">在 Claude 後面顯示桌布</s:String>
+    <s:String x:Key="onOffText">快速鍵：{0}</s:String>
+    <s:String x:Key="change">變更…</s:String>
+    <s:String x:Key="pressKeys">按下新的快速鍵，按 Esc 取消。</s:String>
+    <s:String x:Key="opacity">Claude 視窗的不透明度</s:String>
+    <s:String x:Key="opacityText">越低，桌布越清楚，文字也越淡。拖曳時 Claude 會立刻改變。</s:String>
+    <s:String x:Key="sound">播放桌布聲音</s:String>
+    <s:String x:Key="soundText">只影響 Claude 後面的桌布，不影響桌面桌布。</s:String>
+    <s:String x:Key="follow">跟隨桌面</s:String>
+    <s:String x:Key="followText">永遠使用 Wallpaper Engine 在桌面顯示的桌布。</s:String>
+    <s:String x:Key="readable">易讀主題</s:String>
+    <s:String x:Key="readableText">讓 Code 分頁變成黑底白字，需要安裝 plugin。Chat 和 Duet 請在 Claude 的設定把 Theme 選 Dark，Contrast 選 Increased。</s:String>
+    <s:String x:Key="openClaude">開啟 Claude 設定</s:String>
+    <s:String x:Key="windows">最多幾個 Claude 視窗顯示桌布</s:String>
+    <s:String x:Key="windowsText">每多一個視窗，顯示卡的負擔就更重。</s:String>
+    <s:String x:Key="autostart">開機時自動啟動</s:String>
+    <s:String x:Key="autostartText">只出現在系統匣，不開啟這個視窗。</s:String>
+
+    <s:String x:Key="engineReady">已安裝，正在執行</s:String>
+    <s:String x:Key="engineStopped">已安裝，但沒有執行</s:String>
+    <s:String x:Key="engineMissing">沒有安裝</s:String>
+    <s:String x:Key="claudeWindows">Claude 視窗</s:String>
+    <s:String x:Key="noClaude">沒有開啟的 Claude 視窗</s:String>
+    <s:String x:Key="shown">有桌布，不透明度 {0}%</s:String>
+    <s:String x:Key="notShown">沒有桌布，因為上限是 {0} 個視窗</s:String>
+    <s:String x:Key="opening">正在開啟桌布</s:String>
+    <s:String x:Key="failed">桌布沒有開啟</s:String>
+    <s:String x:Key="off">沒有顯示桌布</s:String>
+    <s:String x:Key="lastError">最近的錯誤</s:String>
+    <s:String x:Key="none">沒有</s:String>
+    <s:String x:Key="repair">修復</s:String>
+    <s:String x:Key="reset">畫面不正常？</s:String>
+    <s:String x:Key="resetText">把 Claude 調回 100%，並關閉桌布。</s:String>
+    <s:String x:Key="resetButton">重設 Claude 視窗</s:String>
+
+    <s:String x:Key="version">版本 {0}</s:String>
+    <s:String x:Key="madeBy">由 GiaoShou 製作</s:String>
+    <s:String x:Key="updates">更新</s:String>
+    <s:String x:Key="updatesText">在瀏覽器開啟下載頁面。WeWallpaper 本身不會連上網路。</s:String>
+    <s:String x:Key="updatesButton">檢查更新</s:String>
+    <s:String x:Key="github">原始碼</s:String>
+    <s:String x:Key="open">開啟</s:String>
+    <s:String x:Key="licenses">授權</s:String>
+    <s:String x:Key="licensesText">WeWallpaper 採用 MIT 授權。其他專案的授權和致謝也列在這裡。</s:String>
+    <s:String x:Key="show">顯示</s:String>
+    <s:String x:Key="hide">隱藏</s:String>
+
+    <s:String x:Key="welcome">歡迎使用 WeWallpaper</s:String>
+    <s:String x:Key="welcomeText">完成三個步驟，桌布就會在 Claude 後面播放。</s:String>
+    <s:String x:Key="step1">Wallpaper Engine 已安裝，正在執行</s:String>
+    <s:String x:Key="step1Stopped">啟動 Wallpaper Engine</s:String>
+    <s:String x:Key="step1Missing">沒有安裝 Wallpaper Engine</s:String>
+    <s:String x:Key="step1Text">沒有它，也可以使用自己的圖片。</s:String>
+    <s:String x:Key="step2">讓桌布保持播放</s:String>
+    <s:String x:Key="step2Text">在 Wallpaper Engine 開啟「設定 > 效能」，把「其他應用程式視窗最大化顯示時」設為「保持執行」，否則桌布可能會停住。</s:String>
+    <s:String x:Key="step3">選一張桌布</s:String>
+    <s:String x:Key="step3Text">之後隨時可以更換。</s:String>
+    <s:String x:Key="openLibrary">開啟桌布庫</s:String>
+
+    <s:String x:Key="trayOn">顯示桌布</s:String>
+    <s:String x:Key="trayNext">下一張桌布</s:String>
+    <s:String x:Key="trayOpen">開啟 WeWallpaper</s:String>
+    <s:String x:Key="trayExit">結束</s:String>
+
+    <s:String x:Key="problemStopped">Wallpaper Engine 沒有執行。</s:String>
+    <s:String x:Key="problemOpen">桌布「{0}」沒有開啟。</s:String>
+    <s:String x:Key="problemWallpaper">無法顯示這張桌布：{0}</s:String>
+    <s:String x:Key="problemHotkey">其他程式已經在用 {0}。</s:String>
+    <s:String x:Key="problemSettings">無法讀取 settings.json，所以沿用目前的設定：{0}</s:String>
+    <s:String x:Key="problemSave">無法儲存設定：{0}</s:String>
+</ResourceDictionary>

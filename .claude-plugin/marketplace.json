@@ -1,0 +1,12 @@
+{
+  "name": "giaoshou66",
+  "description": "Live wallpapers behind Claude Desktop on Windows",
+  "owner": { "name": "GiaoShou66" },
+  "plugins": [
+    {
+      "name": "we-wallpaper",
+      "description": "Controls the WeWallpaper app from the Code tab: wallpaper, opacity, sound and a readable theme.",
+      "source": "./plugin"
+    }
+  ]
+}

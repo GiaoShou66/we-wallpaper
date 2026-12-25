@@ -1,0 +1,13 @@
+<!-- This test program needs no window. Start it with "dotnet run" in this folder. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WeWallpaper\WeWallpaper.csproj" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <!-- TextsTests.cs compares these two. -->
+    <None Include="..\..\src\WeWallpaper\Texts.*.xaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

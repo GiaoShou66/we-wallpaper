@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/WeWallpaper.Core/WeWallpaper.Core.csproj" />
+  <Project Path="src/WeWallpaper/WeWallpaper.csproj" />
+  <Project Path="tests/WeWallpaper.Tests/WeWallpaper.Tests.csproj" />
+  <Project Path="tests/WindowTest/WindowTest.csproj" />
+</Solution>

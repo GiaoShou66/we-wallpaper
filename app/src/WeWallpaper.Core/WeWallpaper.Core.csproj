@@ -1,0 +1,2 @@
+<!-- Settings, file reading and all logic that needs no window. -->
+<Project Sdk="Microsoft.NET.Sdk" />

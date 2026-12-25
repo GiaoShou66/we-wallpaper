@@ -1,0 +1,103 @@
+<UserControl x:Class="WeWallpaper.Pages.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="clr-namespace:WeWallpaper.Pages">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="TileLook" TargetType="RadioButton">
+            <Border x:Name="Frame" Padding="4" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent" Background="Transparent">
+                <StackPanel>
+                    <Border Height="{DynamicResource PictureHeight}" CornerRadius="5"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <Border CornerRadius="5">
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding Picture}" Stretch="UniformToFill" />
+                            </Border.Background>
+                        </Border>
+                    </Border>
+                    <TextBlock Margin="2,6,2,0" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Margin="2,0,2,2" Style="{StaticResource SmallText}" Text="{Binding Kind}"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                    <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <DataTemplate DataType="{x:Type pages:Tile}">
+            <RadioButton Template="{StaticResource TileLook}" Width="{DynamicResource TileWidth}" MinWidth="0" Margin="0,0,6,8"
+                         Checked="ChooseTile" MouseDoubleClick="ApplyChosen" IsChecked="{Binding IsChosen, Mode=OneWay}"
+                         ToolTip="{Binding Title}" AutomationProperties.Name="{Binding Title}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel Margin="26,20,0,0">
+        <Border DockPanel.Dock="Bottom" Margin="-26,0,0,0" Padding="26,10" BorderThickness="0,1,0,0"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <DockPanel x:Name="Bar">
+                <Border Width="44" Height="44" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                    <Border CornerRadius="5">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding Picture}" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
+                </Border>
+                <Button x:Name="ApplyButton" DockPanel.Dock="Right" MinWidth="96" Style="{DynamicResource AccentButtonStyle}"
+                        Click="ApplyChosen" />
+                <Button x:Name="RemoveButton" DockPanel.Dock="Right" Margin="0,0,8,0" Content="{StaticResource remove}"
+                        Click="RemoveChosen" />
+                <StackPanel Margin="12,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title, FallbackValue={StaticResource nothingChosen}}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Style="{StaticResource SmallText}" Text="{Binding Kind}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource PageTitle}" Text="{StaticResource library}" />
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,26,12">
+            <Button DockPanel.Dock="Right" Content="{StaticResource addPicture}" Click="AddPictures" />
+            <Grid Width="260">
+                <TextBox x:Name="Search" AutomationProperties.Name="{StaticResource search}" />
+                <TextBlock x:Name="SearchHint" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{StaticResource search}" />
+            </Grid>
+            <ComboBox x:Name="Types" Margin="8,0" MinWidth="130" SelectedIndex="0" SelectedValuePath="Tag"
+                      AutomationProperties.Name="{StaticResource allTypes}">
+                <ComboBoxItem Tag="" Content="{StaticResource allTypes}" />
+                <ComboBoxItem Tag="scene" Content="{StaticResource scene}" />
+                <ComboBoxItem Tag="video" Content="{StaticResource video}" />
+                <ComboBoxItem Tag="web" Content="{StaticResource web}" />
+                <ComboBoxItem Tag="picture" Content="{StaticResource picture}" />
+            </ComboBox>
+            <TextBlock x:Name="Count" Style="{StaticResource SmallText}" VerticalAlignment="Center" TextWrapping="NoWrap" />
+        </DockPanel>
+        <Border x:Name="NoteFrame" DockPanel.Dock="Top" Margin="0,0,26,12" Padding="14,9" CornerRadius="4"
+                Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
+            <TextBlock x:Name="Note" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- A list of rows. Only the rows on the screen exist, so it stays fast with many wallpapers. -->
+        <ItemsControl x:Name="Rows" Focusable="False" SizeChanged="FitTiles" VirtualizingPanel.VirtualizationMode="Recycling"
+                      VirtualizingPanel.ScrollUnit="Pixel" KeyboardNavigation.TabNavigation="Once"
+                      KeyboardNavigation.DirectionalNavigation="Contained">
+            <ItemsControl.Template>
+                <ControlTemplate TargetType="ItemsControl">
+                    <ScrollViewer x:Name="Viewer" CanContentScroll="True" VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <ItemsPresenter />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </ItemsControl.Template>
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </DockPanel>
+</UserControl>

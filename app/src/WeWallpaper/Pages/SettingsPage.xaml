@@ -1,0 +1,90 @@
+<UserControl x:Class="WeWallpaper.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="26,20">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{StaticResource settings}" />
+
+            <TextBlock Style="{StaticResource GroupTitle}" Text="{StaticResource wallpaperGroup}" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <Button x:Name="HotkeyButton" DockPanel.Dock="Right" Content="{StaticResource change}" Click="StartReadingKeys"
+                                PreviewKeyDown="ReadKey" LostKeyboardFocus="StopReadingKeys" />
+                        <CheckBox x:Name="OnBox" Checked="ChangeSettings" Unchecked="ChangeSettings" AutomationProperties.Name="{StaticResource onOff}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource onOff}" />
+                                <TextBlock x:Name="HotkeyText" Style="{StaticResource SmallText}" />
+                            </StackPanel>
+                        </CheckBox>
+                    </DockPanel>
+                    <Border Style="{StaticResource Line}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <TextBlock x:Name="OpacityText" DockPanel.Dock="Right" Width="46" TextAlignment="Right" VerticalAlignment="Center" />
+                        <Slider x:Name="OpacitySlider" ValueChanged="ChangeOpacity" DockPanel.Dock="Right" Width="210" Margin="14,0,0,0" VerticalAlignment="Center"
+                                Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="5" IsMoveToPointEnabled="True"
+                                AutomationProperties.Name="{StaticResource opacity}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource opacity}" />
+                            <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource opacityText}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Style="{StaticResource Line}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <CheckBox x:Name="SoundBox" Checked="ChangeSettings" Unchecked="ChangeSettings" AutomationProperties.Name="{StaticResource sound}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource sound}" />
+                                <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource soundText}" />
+                            </StackPanel>
+                        </CheckBox>
+                    </DockPanel>
+                    <Border Style="{StaticResource Line}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <CheckBox x:Name="FollowBox" Checked="ChangeSettings" Unchecked="ChangeSettings" AutomationProperties.Name="{StaticResource follow}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource follow}" />
+                                <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource followText}" />
+                            </StackPanel>
+                        </CheckBox>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource GroupTitle}" Text="Claude" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel Style="{StaticResource Row}">
+                        <Button DockPanel.Dock="Right" Margin="14,0,0,0" Content="{StaticResource openClaude}" Click="OpenClaudeSettings" />
+                        <CheckBox x:Name="ReadableBox" Checked="ChangeSettings" Unchecked="ChangeSettings" AutomationProperties.Name="{StaticResource readable}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource readable}" />
+                                <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource readableText}" />
+                            </StackPanel>
+                        </CheckBox>
+                    </DockPanel>
+                    <Border Style="{StaticResource Line}" />
+                    <DockPanel Style="{StaticResource Row}">
+                        <ComboBox x:Name="WindowCount" SelectionChanged="ChangeSettings" DockPanel.Dock="Right" Width="80" VerticalAlignment="Center"
+                                  AutomationProperties.Name="{StaticResource windows}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource windows}" />
+                            <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource windowsText}" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource GroupTitle}" Text="WeWallpaper" />
+            <Border Style="{StaticResource Card}">
+                <DockPanel Style="{StaticResource Row}">
+                    <CheckBox x:Name="StartupBox" Checked="ChangeStartup" Unchecked="ChangeStartup" AutomationProperties.Name="{StaticResource autostart}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource RowTitle}" Text="{StaticResource autostart}" />
+                            <TextBlock Style="{StaticResource SmallText}" Text="{StaticResource autostartText}" />
+                        </StackPanel>
+                    </CheckBox>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

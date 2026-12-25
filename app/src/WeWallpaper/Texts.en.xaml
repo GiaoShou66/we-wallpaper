@@ -1,0 +1,96 @@
+<!-- Every text in English. Texts.zh.xaml has the same keys. {0} is a value that the app fills in. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <s:String x:Key="library">Library</s:String>
+    <s:String x:Key="settings">Settings</s:String>
+    <s:String x:Key="status">Status</s:String>
+    <s:String x:Key="about">About</s:String>
+
+    <s:String x:Key="search">Search wallpapers</s:String>
+    <s:String x:Key="allTypes">All types</s:String>
+    <s:String x:Key="scene">Scene</s:String>
+    <s:String x:Key="video">Video</s:String>
+    <s:String x:Key="web">Web</s:String>
+    <s:String x:Key="picture">Picture</s:String>
+    <s:String x:Key="count">{0} wallpapers</s:String>
+    <s:String x:Key="addPicture">Add a picture…</s:String>
+    <s:String x:Key="followNote">Follow my desktop is on. It turns off when you apply a wallpaper here.</s:String>
+    <s:String x:Key="engineHint">Start Wallpaper Engine to use scene, video and web wallpapers. Your own pictures work without it.</s:String>
+    <s:String x:Key="nothingChosen">No wallpaper is chosen</s:String>
+    <s:String x:Key="apply">Apply</s:String>
+    <s:String x:Key="inUse">In use</s:String>
+    <s:String x:Key="remove">Remove</s:String>
+
+    <s:String x:Key="wallpaperGroup">Wallpaper</s:String>
+    <s:String x:Key="onOff">Show the wallpaper behind Claude</s:String>
+    <s:String x:Key="onOffText">Hotkey: {0}</s:String>
+    <s:String x:Key="change">Change…</s:String>
+    <s:String x:Key="pressKeys">Press the new hotkey. Esc cancels.</s:String>
+    <s:String x:Key="opacity">Opacity of the Claude window</s:String>
+    <s:String x:Key="opacityText">Lower shows more of the wallpaper, but text fades too. Claude changes while you drag.</s:String>
+    <s:String x:Key="sound">Play sound</s:String>
+    <s:String x:Key="soundText">Only for the wallpaper behind Claude. Your desktop wallpaper keeps its own sound.</s:String>
+    <s:String x:Key="follow">Follow my desktop</s:String>
+    <s:String x:Key="followText">Always use the wallpaper that Wallpaper Engine shows on the desktop.</s:String>
+    <s:String x:Key="readable">Readable theme</s:String>
+    <s:String x:Key="readableText">White text on black in the Code tab. Needs the plugin. For Chat and Duet, set Theme to Dark and Contrast to Increased in Claude.</s:String>
+    <s:String x:Key="openClaude">Open Claude settings</s:String>
+    <s:String x:Key="windows">Claude windows with a wallpaper</s:String>
+    <s:String x:Key="windowsText">Each window needs extra graphics power.</s:String>
+    <s:String x:Key="autostart">Start with Windows</s:String>
+    <s:String x:Key="autostartText">Starts in the tray and does not open this window.</s:String>
+
+    <s:String x:Key="engineReady">Installed and running</s:String>
+    <s:String x:Key="engineStopped">Installed, but not running</s:String>
+    <s:String x:Key="engineMissing">Not installed</s:String>
+    <s:String x:Key="claudeWindows">Claude windows</s:String>
+    <s:String x:Key="noClaude">No Claude window is open</s:String>
+    <s:String x:Key="shown">Wallpaper on, opacity {0}%</s:String>
+    <s:String x:Key="notShown">No wallpaper, because the limit is {0}</s:String>
+    <s:String x:Key="opening">The wallpaper is opening</s:String>
+    <s:String x:Key="failed">The wallpaper did not open</s:String>
+    <s:String x:Key="off">No wallpaper is shown</s:String>
+    <s:String x:Key="lastError">Last error</s:String>
+    <s:String x:Key="none">None</s:String>
+    <s:String x:Key="repair">Repair</s:String>
+    <s:String x:Key="reset">Does something look wrong?</s:String>
+    <s:String x:Key="resetText">Sets Claude back to 100% and closes the wallpaper.</s:String>
+    <s:String x:Key="resetButton">Reset Claude window</s:String>
+
+    <s:String x:Key="version">Version {0}</s:String>
+    <s:String x:Key="madeBy">Made by GiaoShou</s:String>
+    <s:String x:Key="updates">Updates</s:String>
+    <s:String x:Key="updatesText">Opens the download page in your browser. WeWallpaper itself never goes online.</s:String>
+    <s:String x:Key="updatesButton">Check for updates</s:String>
+    <s:String x:Key="github">Source code</s:String>
+    <s:String x:Key="open">Open</s:String>
+    <s:String x:Key="licenses">Licenses</s:String>
+    <s:String x:Key="licensesText">WeWallpaper is MIT licensed. Credits for other projects are listed here too.</s:String>
+    <s:String x:Key="show">Show</s:String>
+    <s:String x:Key="hide">Hide</s:String>
+
+    <s:String x:Key="welcome">Welcome to WeWallpaper</s:String>
+    <s:String x:Key="welcomeText">Three short steps, then your wallpaper plays behind Claude.</s:String>
+    <s:String x:Key="step1">Wallpaper Engine is installed and running</s:String>
+    <s:String x:Key="step1Stopped">Start Wallpaper Engine</s:String>
+    <s:String x:Key="step1Missing">Wallpaper Engine is not installed</s:String>
+    <s:String x:Key="step1Text">Without it, you can still use your own pictures.</s:String>
+    <s:String x:Key="step2">Keep the wallpaper moving</s:String>
+    <s:String x:Key="step2Text">In Wallpaper Engine, open Settings > Performance and set “Other application maximized” to “Keep running”. Otherwise the wallpaper can freeze.</s:String>
+    <s:String x:Key="step3">Choose a wallpaper</s:String>
+    <s:String x:Key="step3Text">You can change it at any time.</s:String>
+    <s:String x:Key="openLibrary">Open the library</s:String>
+
+    <s:String x:Key="trayOn">Show wallpaper</s:String>
+    <s:String x:Key="trayNext">Next wallpaper</s:String>
+    <s:String x:Key="trayOpen">Open WeWallpaper</s:String>
+    <s:String x:Key="trayExit">Exit</s:String>
+
+    <s:String x:Key="problemStopped">Wallpaper Engine is not running.</s:String>
+    <s:String x:Key="problemOpen">The wallpaper “{0}” did not open.</s:String>
+    <s:String x:Key="problemWallpaper">This wallpaper cannot be shown: {0}</s:String>
+    <s:String x:Key="problemHotkey">Another program already uses {0}.</s:String>
+    <s:String x:Key="problemSettings">settings.json cannot be read, so the settings stay as they are: {0}</s:String>
+    <s:String x:Key="problemSave">The settings cannot be saved: {0}</s:String>
+</ResourceDictionary>

@@ -1,0 +1,5 @@
+bin/
+obj/
+app/installer/Output/
+HANDOFF.md
+SPEC.md

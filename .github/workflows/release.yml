@@ -1,0 +1,60 @@
+# Publishes a GitHub Release for a tag such as we-wallpaper--v0.1.0.
+# This command makes the tag: claude plugin tag .\plugin --push
+name: Release
+
+on:
+  push:
+    tags: ["we-wallpaper--v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # for the release
+      id-token: write # this and the next one for the attestation
+      attestations: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare the versions
+        run: |
+          version="${TAG#we-wallpaper--v}"
+          plugin="$(jq -r .version plugin/.claude-plugin/plugin.json)"
+          extension="$(jq -r .version extension/manifest.json)"
+          app="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' app/Directory.Build.props)"
+          echo "Tag $version, plugin $plugin, extension $extension, app $app"
+          if [ "$version" != "$plugin" ] || [ "$version" != "$extension" ] || [ "$version" != "$app" ]; then
+            echo "These versions must be the same."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: installer
+      - name: Prove that this workflow built the files
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            WeWallpaper-Setup-*.exe
+            WeWallpaper-*.mcpb
+
+      - name: Publish the release
+        run: |
+          for file in "WeWallpaper-Setup-$VERSION.exe" "WeWallpaper-$VERSION.mcpb"; do
+            sha256sum "$file" > "$file.sha256"
+          done
+          awk -v version="$VERSION" '$1 == "##" { found = ($2 == version); next } found' CHANGELOG.md > notes.md
+          gh release create "$TAG" WeWallpaper-* --verify-tag --title "WeWallpaper $VERSION" --notes-file notes.md

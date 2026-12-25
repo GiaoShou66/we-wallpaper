@@ -1,0 +1,11 @@
+{
+  "name": "we-wallpaper",
+  "version": "0.1.0",
+  "description": "Controls the WeWallpaper app from the Code tab: wallpaper, opacity, sound and a readable theme. Unofficial.",
+  "author": { "name": "GiaoShou66", "url": "https://github.com/GiaoShou66" },
+  "homepage": "https://github.com/GiaoShou66/we-wallpaper",
+  "repository": "https://github.com/GiaoShou66/we-wallpaper",
+  "license": "MIT",
+  "keywords": ["wallpaper", "wallpaper-engine", "windows", "theme"],
+  "types": "./types/index.d.ts"
+}
