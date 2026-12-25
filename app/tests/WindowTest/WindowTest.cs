@@ -180,6 +180,9 @@ internal static class WindowTest
         AppWindow window = new(FindAppWindow());
         TestTiles(window);
         TestHotkeyButton(window);
+        // On the settings page, because Windows does not tell where the one of the library is.
+        Click(window.CentreOfControl("PART_ButtonScrollDown"));
+        CheckStays("the mouse on the arrow of the scroll bar does not stop the app", () => !FindAppWindow().IsNull, 600);
         TestPictureButtons(window);
 
         window.OpenPage(3);
@@ -209,9 +212,6 @@ internal static class WindowTest
         }
         Press(Keys.Space);
         Check("Tab goes to Apply, the space bar applies it", () => SettingsFile.Load().Wallpaper == library[1].File && IsBehind());
-
-        Click(window.CentreOfControl("PART_ButtonScrollDown"));
-        CheckStays("the mouse on the arrow of the scroll bar does not stop the app", () => !FindAppWindow().IsNull, 600);
     }
 
     private static void TestHotkeyButton(AppWindow window)
@@ -361,7 +361,7 @@ internal static class WindowTest
         PInvoke.PostMessage(WallpaperBehind(claude), PInvoke.WM_CLOSE, default, default);
         CheckStays("only the app can close the window behind Claude", IsBehind, 500);
         PInvoke.PostMessage(Playing(), PInvoke.WM_CLOSE, default, default);
-        Check("Claude at 100% when somebody closes the wallpaper", IsClean);
+        Check("Claude at 100% when somebody closes the wallpaper", () => IsFull(claude) && WallpaperBehind(claude).IsNull);
         Check("the app opens it again", IsBehind);
 
         SendToApp(WM_QUERYENDSESSION, 0);
@@ -471,6 +471,7 @@ internal static class WindowTest
         Start(normal with { FollowDesktop = true });
         Check("shows the wallpaper of the desktop", () => IsBehind()
             && Path.GetFullPath(WallpaperEngine.ReadDesktopWallpaper() ?? "none") == ReadStatus("wallpaper"));
+        Check("Claude is at 85%", () => HasOpacity(85));
         CheckChange("changes to the chosen one", normal);
     }
 
@@ -972,7 +973,7 @@ internal static class WindowTest
 
     private static HWND FindMenu()
     {
-        return Native.FindWindows(window => IsOfApp(window) && PInvoke.IsWindowVisible(window)
+        return Native.FindWindows(window => IsOfApp(window) && PInvoke.IsWindowVisible(window) && !IsMirror(window)
             && Native.ClassName(window).StartsWith("WindowsForms10", StringComparison.Ordinal)).FirstOrDefault();
     }
 
