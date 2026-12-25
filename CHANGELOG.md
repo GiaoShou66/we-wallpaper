@@ -2,6 +2,13 @@
 
 The app, the plugin and the extension always have the same version.
 
+## 0.1.1
+
+The app, the plugin and the extension work as before.
+
+- README: the command that checks the installer fits every version.
+- README: explains the warning that Claude Code shows when you install the plugin.
+
 ## 0.1.0
 
 First release.

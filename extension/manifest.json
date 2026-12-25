@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "we-wallpaper",
   "display_name": "WeWallpaper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Controls the WeWallpaper app from the Chat tab: wallpaper, opacity, on and off. Unofficial.",
   "long_description": "WeWallpaper shows a live wallpaper behind the Claude Desktop window. With this extension you can say \"change the wallpaper\", or type `/wallpaper next`, `/wallpaper on`, `/wallpaper off`, `/wallpaper set <name>` or `/wallpaper opacity <40-100>`.\n\nIt needs the [WeWallpaper app](https://github.com/GiaoShou66/we-wallpaper/releases/latest). It only reads and writes the app's own files in the folder `.we-wallpaper`, and it never goes online. Claude gets the names of your wallpapers.",
   "author": { "name": "GiaoShou66", "url": "https://github.com/GiaoShou66" },

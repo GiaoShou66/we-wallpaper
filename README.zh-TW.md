@@ -26,7 +26,7 @@ WeWallpaper 會把 Wallpaper Engine 的桌布（scene、影片或網頁）或你
 安裝程式還沒有程式碼簽章，所以 Windows 不認識它，可能會顯示「Windows 已保護您的電腦」。繼續之前，請先確認這個檔案是 GitHub 用這裡的原始碼建置的。使用 [GitHub CLI](https://cli.github.com)：
 
 ```powershell
-gh attestation verify .\WeWallpaper-Setup-0.1.0.exe --repo GiaoShou66/we-wallpaper
+gh attestation verify .\WeWallpaper-Setup-<版本>.exe --repo GiaoShou66/we-wallpaper
 ```
 
 檢查通過後，按「其他資訊」和「仍要執行」就會開始安裝。檢查失敗就刪掉檔案。
@@ -40,6 +40,8 @@ gh attestation verify .\WeWallpaper-Setup-0.1.0.exe --repo GiaoShou66/we-wallpap
 ```powershell
 claude plugin install we-wallpaper --marketplace GiaoShou66/we-wallpaper
 ```
+
+Claude Code 可能會警告有 hook 可以核准或改寫工具呼叫。只要 plugin 帶有它無法檢查的 hooks module，它就會這樣說。這個 plugin 不碰工具呼叫，只處理 session 開始、它自己的指令和它自己的面板。
 
 然後在 Code 分頁開一個新的 session，輸入 `/wallpaper`。
 

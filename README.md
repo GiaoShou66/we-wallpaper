@@ -26,7 +26,7 @@ WeWallpaper keeps a Wallpaper Engine wallpaper (scene, video or web) or your own
 The installer has no code signature yet, so Windows does not know it and can show "Windows protected your PC". Before you go on, check that GitHub built the file from this source code. With [GitHub CLI](https://cli.github.com):
 
 ```powershell
-gh attestation verify .\WeWallpaper-Setup-0.1.0.exe --repo GiaoShou66/we-wallpaper
+gh attestation verify .\WeWallpaper-Setup-<version>.exe --repo GiaoShou66/we-wallpaper
 ```
 
 If the check passes, "More info" and "Run anyway" start the installer. If it fails, delete the file.
@@ -40,6 +40,8 @@ The app works without it. The plugin adds the command `/wallpaper` to Claude Cod
 ```powershell
 claude plugin install we-wallpaper --marketplace GiaoShou66/we-wallpaper
 ```
+
+Claude Code may warn that a hook can approve or rewrite tool calls. It says this about any plugin with a hooks module that it cannot check. This plugin does not touch tool calls. It only listens to the start of a session, its own command and its own panel.
 
 Then open a new session in the Code tab and type `/wallpaper`.
 
