@@ -1,5 +1,5 @@
 WeWallpaper
-Copyright (c) 2026 GiaoShou66
+Copyright (c) 2026 GiaoShou
 
 
 These projects showed how to keep a wallpaper behind Claude:
