@@ -16,7 +16,13 @@ public sealed class Grip
     // Where this point of the window is on the screen now.
     public Point Find(Rectangle window, Point mouse)
     {
-        if (window.Size != last.Size) votes.Clear(); // a maximized window got smaller, and the mouse holds another point
+        // A maximized window got smaller, and the next move tells the point where the mouse holds it now.
+        // Or the user let go of a small one, and Windows draws how it grows in its new place, around the old point.
+        if (window.Size != last.Size)
+        {
+            votes.Clear();
+            last = window;
+        }
         if (window != last)
         {
             double step = Math.Abs(window.X - last.X) + Math.Abs(window.Y - last.Y);

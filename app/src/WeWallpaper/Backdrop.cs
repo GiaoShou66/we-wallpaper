@@ -17,6 +17,7 @@ namespace WeWallpaper;
 internal sealed class Backdrop
 {
     private const int MostTries = 3;
+    private static readonly TimeSpan previewTime = TimeSpan.FromMilliseconds(200);
     private static readonly TimeSpan longestWait = TimeSpan.FromSeconds(14); // Windows may start this app first
     private static readonly TimeSpan longestOpening = TimeSpan.FromSeconds(20);
     private static readonly Wallpaper nothing = new("", "", "", "");
@@ -39,6 +40,7 @@ internal sealed class Backdrop
     private double newScale = 1;
     private long changed; // when Windows began to change it
     private Point held; // the point of the screen that the mouse holds, the same in every scale
+    private long dropped; // when the user let go of Claude
     private bool? round;
 
     public Backdrop(HWND claude)
@@ -68,6 +70,12 @@ internal sealed class Backdrop
     // Where the mouse holds Claude. Null while the user does not drag it.
     public Grip? Grip { get; set; }
 
+    public void Drop()
+    {
+        Grip = null;
+        dropped = Stopwatch.GetTimestamp();
+    }
+
     // The old wallpaper stays until the new one can be seen.
     public void Show(Wallpaper wanted, bool withSound)
     {
@@ -81,7 +89,7 @@ internal sealed class Backdrop
 
     public void Close()
     {
-        ClaudeWindows.SetOpacity(Claude, 100);
+        ClaudeWindows.Restore(Claude);
         mirror.Close();
         CloseWindow(Window);
         CloseWindow(old);
@@ -112,7 +120,7 @@ internal sealed class Backdrop
     // Somebody else closed the wallpaper window, or Wallpaper Engine stopped.
     public void Lose()
     {
-        ClaudeWindows.SetOpacity(Claude, 100);
+        ClaudeWindows.Restore(Claude);
         mirror.Hide();
         Window = HWND.Null;
         if (IsMissing) return; // the next one is already on its way
@@ -166,6 +174,9 @@ internal sealed class Backdrop
         mirror.Show(Window);
         if (mirror.IsInFront) ClaudeWindows.SetOpacity(Claude, 100);
         else ClaudeWindows.SetOpacity(Claude, Opacity);
+        // Otherwise Windows draws how Claude grows when it is maximized, but the wallpaper has its new size at once.
+        // They are already off while the user drags Claude, and doing it for every move makes the wallpaper later.
+        if (Grip == null) Native.SetAnimations(Claude, false);
         CloseOld();
         return isNext;
     }
@@ -173,7 +184,7 @@ internal sealed class Backdrop
     // Puts every Claude window back to 100% and closes every wallpaper window, also those of a killed app.
     public static void RemoveAll()
     {
-        foreach (HWND window in ClaudeWindows.Find()) ClaudeWindows.SetOpacity(window, 100);
+        foreach (HWND window in ClaudeWindows.Find()) ClaudeWindows.Restore(window);
         foreach (HWND window in WallpaperEngine.FindWindows()) CloseWindow(window);
         WebSound.Wait();
     }
@@ -279,12 +290,13 @@ internal sealed class Backdrop
     }
 
     // While the user drags Claude, Windows draws its own things directly behind it: the bar at the top of the screen
-    // and a preview made of glass. So the wallpaper goes in front of Claude then, as see-through as Claude was solid.
-    // That gives the same colors.
+    // and a preview made of glass, which stays a little longer. So the wallpaper goes in front of Claude then,
+    // as see-through as Claude was solid. That gives the same colors.
     private void ChooseSide()
     {
         int wanted = 100;
-        if (Grip != null || scale != 1) wanted -= Math.Max(Opacity, Config.LowestOpacity);
+        bool hasPreview = Grip != null || (IsNext() && Stopwatch.GetElapsedTime(dropped) < previewTime);
+        if (hasPreview || scale != 1) wanted -= Math.Max(Opacity, Config.LowestOpacity);
         if (wanted == mirror.Opacity) return;
         PInvoke.DwmFlush(); // so the changes of both windows come with the same picture on the screen
         // Before the wallpaper goes behind it, so the user never sees Claude without the wallpaper.

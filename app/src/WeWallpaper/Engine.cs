@@ -26,6 +26,8 @@ internal sealed class Engine
     private Wallpaper? wallpaper; // null while it is turned off
     private int opacity = 100;
     private bool sound;
+    private bool isInOrder = true; // when orderCheck or a change of the order made us look the last time
+    private TimeSpan pause = shortestWait; // after a correction that did not last
     private int mostWindows;
     private string lastProblem = "";
 
@@ -44,6 +46,8 @@ internal sealed class Engine
     }
 
     public event Action<string>? ProblemFound;
+
+    private bool IsDragged => backdrops.Exists(one => one.Grip != null);
 
     // Null turns the wallpaper off.
     public void Apply(Wallpaper? wanted, int percent, bool withSound, int windows)
@@ -141,13 +145,24 @@ internal sealed class Engine
         return isRight;
     }
 
-    // Every correction changes the order again. When Windows refuses it, or another program wants the same place,
+    // Looks again soon after every correction. When Windows refuses it, or another program wants the same place,
     // the next try waits twice as long, so this cannot run without end.
     private void CheckOrder()
     {
-        orderCheck.Stop();
-        if (Sync()) orderCheck.Interval = shortestWait;
-        else if (orderCheck.Interval < longestWait) orderCheck.Interval *= 2;
+        if (IsDragged) return; // every change of the order makes it look then
+        bool isSoon = orderCheck.Interval == shortestWait;
+        orderCheck.Interval = shortestWait;
+        isInOrder = Sync();
+        if (isInOrder)
+        {
+            orderCheck.Stop();
+            pause = shortestWait;
+        }
+        else if (isSoon)
+        {
+            if (pause < longestWait) pause *= 2;
+            orderCheck.Interval = pause;
+        }
     }
 
     private void SyncTwice()
@@ -196,8 +211,12 @@ internal sealed class Engine
         {
             // The desktop holds all windows, so one of them went up or down, maybe between Claude and its wallpaper.
             if (window != PInvoke.GetDesktopWindow()) return;
-            if (backdrops.Exists(one => one.Grip != null)) RunSafely(() => Sync()); // Claude can be small now
-            else orderCheck.Start();
+            if (IsDragged) RunSafely(() => Sync()); // Claude can be small now
+            else if (isInOrder) // otherwise orderCheck does it
+            {
+                orderCheck.Start();
+                RunSafely(() => isInOrder = Sync());
+            }
             return;
         }
         if (objectId != 0 || childId != 0) return; // not the window itself, but the caret or a control in it
@@ -220,7 +239,7 @@ internal sealed class Engine
         else if (backdrops.Find(one => one.Claude == window) is Backdrop backdrop)
         {
             if (change == PInvoke.EVENT_SYSTEM_MOVESIZESTART) backdrop.Grip = new Grip();
-            if (change == PInvoke.EVENT_SYSTEM_MOVESIZEEND) backdrop.Grip = null;
+            if (change == PInvoke.EVENT_SYSTEM_MOVESIZEEND) backdrop.Drop(); // the late check puts the wallpaper behind it
             if (change == PInvoke.EVENT_OBJECT_HIDE || change == PInvoke.EVENT_OBJECT_DESTROY) Refresh();
             else SyncTwice();
         }

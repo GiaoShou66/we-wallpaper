@@ -111,7 +111,7 @@ If Claude stays see-through after the app was killed, start the app again. It re
 
 ## What it touches
 
-- **Claude:** only the opacity of its window, with a normal Windows function. No injected code, no changed files, no debugging port.
+- **Claude:** only the opacity of its window, and its animation when you maximize, restore or minimize it. The animation is off while a wallpaper shows, so the wallpaper keeps up. Both are normal Windows functions, and both go back when you turn the wallpaper off. No injected code, no changed files, no debugging port.
 - **Files:** settings, status, log and small previews in `%USERPROFILE%\.we-wallpaper`.
 - **Network:** nothing. No telemetry.
 - **What Claude sees:** when Claude uses the extension, the names of your wallpapers become part of the chat. File paths do not.

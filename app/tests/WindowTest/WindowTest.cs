@@ -351,7 +351,11 @@ internal static class WindowTest
         Check("a new window cannot stay between Claude and its wallpaper", IsBehind);
         Thread.Sleep(1000);
         PInvoke.SetWindowPos(other, claude, 0, 0, 0, 0, OrderOnly);
-        Check("an old window that comes there cannot either", IsBehind);
+        Check("an old window that comes there cannot either, not even for 3 pictures", IsBehind, 40);
+        PInvoke.SetWindowPos(other, claude, 0, 0, 0, 0, OrderOnly);
+        Thread.Sleep(20);
+        PInvoke.SetWindowPos(other, claude, 0, 0, 0, 0, OrderOnly);
+        Check("and not when it comes again at once", IsBehind, 100);
         PInvoke.ShowWindow(other, SHOW_WINDOW_CMD.SW_HIDE);
         PInvoke.SetWindowPos(claude, topmost, 0, 0, 0, 0, OrderOnly);
         Check("stays behind a Claude window that is always on top", IsBehind);
@@ -425,6 +429,15 @@ internal static class WindowTest
             PInvoke.SetWindowPos(claude, default, 500 - step * 5, 320 - step * 3, 0, 0, MoveOnly));
         CheckSteps("follows 20 resizes", 20, step =>
             PInvoke.SetWindowPos(claude, default, 0, 0, 1100 - step * 10, 700 - step * 5, SizeOnly));
+        // Here Claude is only when it is maximized. The real Claude has its color there at once, this window soon after.
+        Point edge = new(Screen.PrimaryScreen!.Bounds.Right - 20, 500);
+        PInvoke.ShowWindow(claude, SHOW_WINDOW_CMD.SW_SHOWMAXIMIZED);
+        Thread.Sleep(40);
+        CheckStays("Claude covers the whole wallpaper when it is maximized",
+            () => !IsNear(ReadScreen(edge), Color.FromArgb(200, 100, 0)), 360);
+        Check("and its color shines through there", () => IsNear(ReadScreen(edge), Color.FromArgb(30, 15, 0)));
+        PInvoke.ShowWindow(claude, SHOW_WINDOW_CMD.SW_RESTORE);
+        Check("is behind the restored window", IsBehind);
         CheckChange("changes to a video", normal);
         CheckChange("changes to a picture", settings);
     }

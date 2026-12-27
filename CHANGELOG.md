@@ -2,6 +2,14 @@
 
 The app, the plugin and the extension always have the same version.
 
+## 0.1.2
+
+The plugin and the extension work as before.
+
+- App: the wallpaper stays with Claude when you maximize, restore or minimize it, or drop it at an edge of the screen. Windows animates only Claude then, so this animation is off while a wallpaper shows. It comes back when you turn the wallpaper off.
+- App: the wallpaper is there at once when Claude comes to the front. Before, some quick changes could take it away for seconds.
+- App: the wallpaper no longer sticks out beside Claude when you drop it on a part of the bar at the top of the screen.
+
 ## 0.1.1
 
 The app, the plugin and the extension work as before.

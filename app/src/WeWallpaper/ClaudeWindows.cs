@@ -32,6 +32,13 @@ internal static class ClaudeWindows
         return string.Equals(program, Config.ClaudeProgram, StringComparison.OrdinalIgnoreCase);
     }
 
+    // As it is without a wallpaper.
+    public static void Restore(HWND window)
+    {
+        SetOpacity(window, 100);
+        Native.SetAnimations(window, true);
+    }
+
     // Never below the lowest opacity, so the window cannot disappear.
     public static void SetOpacity(HWND window, int percent)
     {

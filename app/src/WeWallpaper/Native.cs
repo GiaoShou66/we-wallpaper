@@ -164,6 +164,16 @@ internal static class Native
         PInvoke.DwmSetWindowAttribute(window, DWMWINDOWATTRIBUTE.DWMWA_BORDER_COLOR, MemoryMarshal.AsBytes(color));
     }
 
+    // Windows shows how a window grows and shrinks when it is maximized, restored or minimized.
+    public static void SetAnimations(HWND window, bool wanted)
+    {
+        Span<int> off = stackalloc int[1];
+        if (wanted) off[0] = 0;
+        else off[0] = 1;
+        PInvoke.DwmSetWindowAttribute(
+            window, DWMWINDOWATTRIBUTE.DWMWA_TRANSITIONS_FORCEDISABLED, MemoryMarshal.AsBytes(off));
+    }
+
     // Is it snapped to a side of the screen? CsWin32 does not know this one, because it is not in the Windows headers.
     [DllImport("user32.dll")]
     private static extern bool IsWindowArranged(HWND window);

@@ -26,7 +26,16 @@ public sealed class GripTests
     public void StartsAgainWhenTheWindowGetsAnotherSize()
     {
         Grip grip = new();
-        for (int i = 0; i < 5; i++) grip.Find(new Rectangle(0, 0, 1920, 1032), new Point(1400, 10));
-        Assert.Equal(new Point(1410, 20), grip.Find(new Rectangle(500, 4, 1500, 800), new Point(1410, 20)));
+        for (int i = 0; i < 5; i++) grip.Find(new Rectangle(i, 0, 1920, 1032), new Point(1400 + i, 10));
+        grip.Find(new Rectangle(500, 4, 1500, 800), new Point(1410, 20));
+        Assert.Equal(new Point(1411, 22), grip.Find(new Rectangle(501, 6, 1500, 800), new Point(1411, 22)));
+    }
+
+    [Fact]
+    public void KeepsThePointWhenTheUserLetsGo()
+    {
+        Grip grip = new();
+        for (int i = 0; i < 5; i++) grip.Find(new Rectangle(600 + i, 30, 1300, 700), new Point(1000 + i, 45));
+        Assert.Equal(new Point(400, 15), grip.Find(new Rectangle(0, 0, 960, 1032), new Point(1004, 45)));
     }
 }
